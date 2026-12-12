@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カオスカフェ｜正常営業中（？）</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #100b18;
+  --purple: #a855f7;
+  --pink: #ff3e9d;
+  --yellow: #ffe66d;
+  --white: #fff7ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #170e22;
+  border-bottom: 2px solid var(--purple);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--yellow);
+  letter-spacing: 2px;
+}
+
+nav { display: flex; gap: 25px; font-size: 13px; }
+nav a:hover { color: var(--pink); }
+
+.hero {
+  min-height: 650px;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, #54217b 0, transparent 35%),
+    radial-gradient(circle at 80% 70%, #761c55 0, transparent 35%),
+    #100b18;
+}
+
+.hero::before {
+  content: "ERROR 404 COFFEE NOT FOUND";
+  position: absolute;
+  top: 30px;
+  left: -50px;
+  font-size: 17px;
+  color: #ffffff15;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+}
+
+.hero-label {
+  padding: 9px 20px;
+  border: 1px solid var(--pink);
+  border-radius: 30px;
+  color: var(--pink);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 12vw, 120px);
+  line-height: 1.15;
+  font-weight: 900;
+  color: white;
+  text-shadow: 5px 5px 0 var(--purple), 10px 10px 0 #ff3e9d55;
+  transform: rotate(-3deg);
+}
+
+.hero h1 span { color: var(--yellow); }
+
+.hero p {
+  margin-top: 35px;
+  font-size: 15px;
+  line-height: 2;
+  color: #e4d6ef;
+}
+
+.hero-button {
+  margin-top: 35px;
+  padding: 16px 38px;
+  border: none;
+  border-radius: 5px;
+  background: var(--pink);
+  color: white;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 var(--yellow);
+  transition: .2s;
+}
+
+.hero-button:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--yellow);
+}
+
+.floating {
+  position: absolute;
+  font-size: 35px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.f1 { top: 18%; left: 12%; }
+.f2 { top: 25%; right: 12%; animation-delay: 1s; }
+.f3 { bottom: 18%; left: 15%; animation-delay: 2s; }
+.f4 { bottom: 20%; right: 14%; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+section { padding: 100px 8%; }
+
+.section-title {
+  font-size: 38px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.section-sub {
+  font-size: 13px;
+  color: #bca9cb;
+  margin-bottom: 45px;
+}
+
+.accent { color: var(--pink); }
+
+.notice {
+  background: var(--yellow);
+  color: #25152d;
+  padding: 15px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.menu-section { background: #170e22; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.menu-card {
+  background: #24162f;
+  padding: 30px 25px;
+  border: 1px solid #503061;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+  border-color: var(--pink);
+  box-shadow: 0 10px 30px #ff3e9d20;
+}
+
+.menu-icon { font-size: 48px; margin-bottom: 20px; }
+.menu-card h3 { font-size: 18px; margin-bottom: 10px; }
+
+.menu-card p {
+  font-size: 12px;
+  color: #c8b6d3;
+  line-height: 1.8;
+}
+
+.price {
+  display: block;
+  margin-top: 20px;
+  color: var(--yellow);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.staff-section { background: #100b18; }
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.staff-card {
+  background: linear-gradient(145deg, #321c45, #1c1228);
+  border-radius: 15px;
+  padding: 35px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--purple);
+}
+
+.staff-icon { font-size: 65px; margin-bottom: 15px; }
+.staff-card h3 { font-size: 20px; color: var(--yellow); }
+
+.staff-card p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 12px;
+  color: #cdbbd9;
+}
+
+.news-section { background: #1b1026; }
+
+.news-item {
+  display: flex;
+  gap: 20px;
+  padding: 22px 10px;
+  border-bottom: 1px solid #533a60;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.news-date {
+  color: var(--pink);
+  white-space: nowrap;
+  font-weight: 900;
+}
+
+.random-section {
+  text-align: center;
+  background: linear-gradient(135deg, #411b5c, #1b1026);
+}
+
+.random-box {
+  max-width: 600px;
+  margin: auto;
+  padding: 40px 25px;
+  border: 2px dashed var(--yellow);
+  border-radius: 15px;
+}
+
+.random-box h2 { font-size: 30px; margin-bottom: 15px; }
+
+.random-box p {
+  color: #e4d6ef;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.random-button {
+  margin-top: 25px;
+  padding: 15px 35px;
+  border: none;
+  background: var(--yellow);
+  color: #25152d;
+  font-weight: 900;
+  border-radius: 5px;
+  transition: .2s;
+}
+
+.random-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ffe66d66;
+}
+
+#randomResult {
+  margin-top: 25px;
+  font-size: 19px;
+  color: var(--yellow);
+  font-weight: 900;
+  min-height: 35px;
+}
+
+.chaos-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chaos-result img {
+  width: 180px;
+  max-width: 45%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid var(--pink);
+  box-shadow: 0 0 20px #ff3e9d88;
+  animation: photoPop .3s ease-out;
+}
+
+@keyframes photoPop {
+  from { opacity: 0; transform: scale(.7) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* パラシュート付き写真 */
+
+.falling-parachute {
+  position: fixed;
+  top: -230px;
+  z-index: 9999;
+  pointer-events: none;
+  width: 130px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: parachuteFall linear forwards;
+  animation-timing-function: ease-in-out;
+}
+
+/* パラシュート本体 */
+
+.parachute-canopy {
+  width: 115px;
+  height: 55px;
+  border-radius: 65px 65px 10px 10px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ff3e9d 0px,
+      #ff3e9d 19px,
+      #ffe66d 19px,
+      #ffe66d 38px,
+      #a855f7 38px,
+      #a855f7 57px
+    );
+  border: 3px solid white;
+  border-bottom: 5px solid #ffffffaa;
+  box-shadow: 0 0 18px #ff3e9d99;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* パラシュートの中央の飾り */
+
+.parachute-canopy::after {
+  content: "★";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 20px;
+  text-shadow: 0 0 5px #000;
+}
+
+/* パラシュートのひも */
+
+.parachute-strings {
+  width: 90px;
+  height: 35px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.parachute-strings::before,
+.parachute-strings::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 38px;
+  background: white;
+  box-shadow: 0 0 3px #000;
+}
+
+.parachute-strings::before {
+  left: 10px;
+  transform: rotate(-18deg);
+}
+
+.parachute-strings::after {
+  right: 10px;
+  transform: rotate(18deg);
+}
+
+/* 写真 */
+
+.falling-photo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--pink);
+  box-shadow: 0 0 15px #ff3e9d;
+  animation: photoSpin 10s linear infinite;
+  flex-shrink: 0;
+}
+
+/* 写真の回転 */
+
+@keyframes photoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(720deg); }
+}
+
+/* パラシュート全体がゆっくり降りる */
+
+@keyframes parachuteFall {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(25vh) translateX(25px);
+  }
+  50% {
+    transform: translateY(50vh) translateX(-20px);
+  }
+  75% {
+    transform: translateY(75vh) translateX(20px);
+  }
+  100% {
+    transform: translateY(120vh) translateX(-10px);
+  }
+}
+
+footer {
+  padding: 50px 20px;
+  background: #09060e;
+  text-align: center;
+  color: #8e7a9b;
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+footer strong {
+  display: block;
+  font-size: 25px;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+  header { padding: 0 5%; }
+  .logo { font-size: 17px; }
+  nav { gap: 10px; font-size: 10px; }
+  .hero { min-height: 600px; padding: 80px 5%; }
+  .floating { font-size: 25px; }
+  section { padding: 75px 6%; }
+  .section-title { font-size: 30px; }
+  .news-item { flex-direction: column; gap: 5px; }
+  .chaos-result { gap: 12px; }
+  .chaos-result img { width: 140px; max-width: 70%; }
+  .falling-parachute {
+    transform-origin: top center;
+    scale: .8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-parachute,
+  .falling-photo,
+  .chaos-result img {
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☕ CHAOS CAFE</div>
+  <nav>
+    <a href="#menu">MENU</a>
+    <a href="#staff">STAFF</a>
+    <a href="#news">NEWS</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="floating f1">☕</div>
+  <div class="floating f2">💀</div>
+  <div class="floating f3">🍮</div>
+  <div class="floating f4">🌀</div>
+
+  <div class="hero-label">WELCOME TO THE CHAOS</div>
+  <h1>カオス<span>カフェ</span></h1>
+
+  <p>
+    普通のカフェだと思いましたか？<br>
+    残念。ここは普通ではありません。<br>
+    コーヒーはあります。常識はありません。
+  </p>
+
+  <a href="#menu">
+    <button class="hero-button">メニューを見る ↓</button>
+  </a>
+</div>
+
+<div class="notice">
+  ⚠ お知らせ：本日の店長は正常です。（本人談）
+</div>
+
+<section class="menu-section" id="menu">
+  <h2 class="section-title">OUR <span class="accent">MENU</span></h2>
+  <p class="section-sub">※本当に提供されるかは店長の気分次第です。</p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">☕</div>
+      <h3>虚無コーヒー</h3>
+      <p>何も入っていないようで、何かが入っています。たぶん。</p>
+      <span class="price">¥500</span>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">🍮</div>
+      <h3>店長のプリン</h3>
+      <p>店長が3時間見つめていたプリンです。味は普通。</p>
+      <span class="price">¥999</span>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">🥤</div>
+      <h3>限界ジュース</h3>
+      <p>何味か分かりません。飲んだ人も分かっていません。</p>
+      <span class="price">¥777</span>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">🍰</div>
+      <h3>概念ケーキ</h3>
+      <p>存在しているという概念をお楽しみください。</p>
+      <span class="price">¥1,200</span>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">🧊</div>
+      <h3>氷（プレミアム）</h3>
+      <p>水を凍らせたものです。説明は以上です。</p>
+      <span class="price">¥300</span>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-icon">👁️</div>
+      <h3>店長おすすめ</h3>
+      <p>何が出てくるかは秘密。店長も知りません。</p>
+      <span class="price">時価</span>
+    </div>
+  </div>
+</section>
+
+<section class="staff-section" id="staff">
+  <h2 class="section-title">OUR <span class="accent">STAFF</span></h2>
+  <p class="section-sub">個性豊かすぎるスタッフたち。</p>
+
+  <div class="staff-grid">
+    <div class="staff-card">
+      <div class="staff-icon">🧑‍🍳</div>
+      <h3>店長：田中</h3>
+      <p>年齢：不明<br>特技：コーヒーを飲むこと<br>口癖：「まあ、いける。」</p>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-icon">🐸</div>
+      <h3>副店長：カエル</h3>
+      <p>年齢：3億歳（自称）<br>特技：ジャンプ<br>口癖：「ケロ。」</p>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-icon">🤖</div>
+      <h3>アルバイト：AI君</h3>
+      <p>年齢：アップデート中<br>特技：計算<br>口癖：「エラーが発生しました。」</p>
+    </div>
+  </div>
+</section>
+
+<section class="news-section" id="news">
+  <h2 class="section-title">LATEST <span class="accent">NEWS</span></h2>
+  <p class="section-sub">カオスカフェからのお知らせ。</p>
+
+  <div class="news-item">
+    <span class="news-date">2026.12.12</span>
+    <span>本日も正常に営業しています。たぶん。</span>
+  </div>
+
+  <div class="news-item">
+    <span class="news-date">2026.12.10</span>
+    <span>店長がプリンと会話を始めました。</span>
+  </div>
+
+  <div class="news-item">
+    <span class="news-date">2026.12.01</span>
+    <span>新メニュー「虚無コーヒー」登場！！</span>
+  </div>
+</section>
+
+<section class="random-section">
+  <div class="random-box">
+    <h2>🎲 カオス発生装置</h2>
+    <p>
+      ボタンを押すと何かが起こります。<br>
+      何が起こるかは誰にも分かりません。
+    </p>
+
+    <button class="random-button" onclick="randomChaos()">
+      カオスを発生させる
+    </button>
+
+    <div id="randomResult">
+      ここに結果が表示されます。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>☕ CHAOS CAFE</strong>
+  常識を置いて、コーヒーを飲もう。<br>
+  営業時間：店長が起きている時間<br>
+  定休日：店長が寝ている時間<br><br>
+  © 2026 CHAOS CAFE. All chaos reserved.
+</footer>
+
+<script>
+const chaosMessages = [
+  "野獣先輩大量発生！？！？！？！？！？！？！？",
+  "コーヒーがコーヒーを飲んでいます。",
+  "緊急速報：プリンが行方不明です。",
+  "野獣先輩大量発生！？！？！？！？！？！？！？",
+  "何も起きませんでした。おめでとう！",
+  "野獣先輩大量発生！？！？！？！？！？！？！？",
+  "謎のエネルギーを検知しました。",
+  "野獣先輩大量発生！？！？！？！？！？！？！？",
+  "ERROR：常識が見つかりません。",
+  "本日の運勢：虚無。",
+  "店内に宇宙人がいます。（未確認）",
+  "野獣先輩大量発生！？！？！？！？！？！？！？"
+];
+
+function makeItRain() {
+  const photoCount = 25;
+
+  for (let i = 0; i < photoCount; i++) {
+    const drop = document.createElement("div");
+    drop.className = "falling-parachute";
+
+    const canopy = document.createElement("div");
+    canopy.className = "parachute-canopy";
+
+    const strings = document.createElement("div");
+    strings.className = "parachute-strings";
+
+    const photo = document.createElement("img");
+    photo.src = "tadokoro2.jpeg";
+    photo.alt = "";
+    photo.className = "falling-photo";
+
+    const duration = Math.random() * 3 + 3;
+    const delay = Math.random() * 2;
+
+    drop.style.left = Math.random() * 95 + "vw";
+    drop.style.animationDuration = duration + "s";
+    drop.style.animationDelay = delay + "s";
+
+    photo.style.animationDuration = duration + "s";
+
+    drop.appendChild(canopy);
+    drop.appendChild(strings);
+    drop.appendChild(photo);
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => {
+      drop.remove();
+    }, (duration + delay) * 1000 + 500);
+  }
+}
+
+function randomChaos() {
+  const result = document.getElementById("randomResult");
+
+  const message = chaosMessages[
+    Math.floor(Math.random() * chaosMessages.length)
+  ];
+
+  result.replaceChildren();
+
+  if (message === "野獣先輩大量発生！？！？！？！？！？！？！？") {
+    const container = document.createElement("div");
+    container.className = "chaos-result";
+
+    const text = document.createElement("span");
+    text.textContent = "💥 " + message;
+
+    const photo = document.createElement("img");
+    photo.src = "tadokoro2.jpeg";
+    photo.alt = "表示用の写真";
+
+    container.appendChild(text);
+    container.appendChild(photo);
+    result.appendChild(container);
+
+    makeItRain();
+  } else {
+    result.textContent = "💥 " + message;
+  }
+}
+</script>
+
+</body>
+</html>
